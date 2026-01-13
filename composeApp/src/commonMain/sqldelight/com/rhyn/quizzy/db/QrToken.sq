@@ -1,0 +1,17 @@
+CREATE TABLE Qr_Token(
+    id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+    activity_id INTEGER NOT NULL REFERENCES Activity(id) ON DELETE CASCADE,
+    student_id INTEGER NOT NULL REFERENCES Students(id) ON DELETE CASCADE,
+    token TEXT NOT NULL UNIQUE,
+    expires_at TEXT NOT NULL
+);
+
+insertQrToken:
+INSERT INTO Qr_Token(activity_id, student_id, token, expires_at)
+VALUES (?, ?, ?, ?);
+
+getQrToken:
+SELECT * FROM Qr_Token WHERE token = ?;
+
+deleteQrToken:
+DELETE FROM Qr_Token WHERE token = ?;

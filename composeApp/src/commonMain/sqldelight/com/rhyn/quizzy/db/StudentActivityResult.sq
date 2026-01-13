@@ -1,0 +1,47 @@
+CREATE TABLE Student_Activity_Results (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    activity_student_id INTEGER NOT NULL REFERENCES Activity_Students(id) ON DELETE CASCADE,
+    score INTEGER,
+    started_at TEXT NOT NULL,
+    completed_at TEXT
+);
+
+-- FIX: Added SELECT last_insert_rowid();
+addStudentActivityResult:
+INSERT INTO Student_Activity_Results (
+    activity_student_id,
+    score,
+    started_at,
+    completed_at
+) VALUES (?, ?, ?, ?)
+RETURNING id;
+
+getAllStudentActivityResults:
+SELECT * FROM Student_Activity_Results;
+
+getStudentActivityResultById:
+SELECT * FROM Student_Activity_Results
+WHERE id = ?;
+
+getStudentActivityResultsByEnrollment:
+SELECT * FROM Student_Activity_Results
+WHERE activity_student_id = ?;
+
+updateStudentActivityResult:
+UPDATE Student_Activity_Results SET
+    score = ?,
+    completed_at = ?
+WHERE id = ?;
+
+getResultsByActivityId:
+SELECT sar.*
+FROM Student_Activity_Results sar
+JOIN Activity_Students ash ON sar.activity_student_id = ash.id
+WHERE ash.activity_id = ?;
+
+deleteStudentActivityResult:
+DELETE FROM Student_Activity_Results
+WHERE id = ?;
+
+countStudentActivityResults:
+SELECT COUNT(*) FROM Student_Activity_Results;
